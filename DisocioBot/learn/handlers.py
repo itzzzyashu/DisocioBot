@@ -1,3 +1,5 @@
+# https://github.com/python-telegram-bot/python-telegram-bot/wiki/Types-of-Handlers
+# 
 from uuid import uuid4
 
 from telegram import (
@@ -28,7 +30,7 @@ from telegram.ext import (
     filters,
 )
 
-from DisocioBot.utils.handlersdry import set_handlers as on
+from DisocioBot.utils.setup_handlers import add_handler as on
 
 
 @on(BusinessConnectionHandler)
