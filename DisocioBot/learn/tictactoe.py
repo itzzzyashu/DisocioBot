@@ -136,7 +136,7 @@ async def handle_click(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
                         )
                         return
 
-                if _is_win_impossible(context.user_data["user_clicks"]):  # noqa: F821
+                if is_win_impossible(context.user_data["user_clicks"]):
                     context.user_data["game_over"] = True
                     context.user_data["user_chance"] = False
                     await update.callback_query.edit_message_text(
