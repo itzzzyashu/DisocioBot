@@ -203,7 +203,7 @@ async def inline_caps(update: Update, context: ContextTypes.DEFAULT_TYPE):
 @on(CommandHandler, "sendinlinebutton")
 async def send_inline_button(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """Sends a message with an inline buttons attached."""
-    keyboard = [[InlineKeyboardButton("Button To Vanish", callback_data="1")]]
+    keyboard = [[InlineKeyboardButton("Button To Vanish", callback_data="test_inline_keyboard_button")]]
     if not update.message:
         return
     await update.message.reply_text(
@@ -211,7 +211,7 @@ async def send_inline_button(update: Update, context: ContextTypes.DEFAULT_TYPE)
     )
 
 
-@on(CallbackQueryHandler)
+@on(CallbackQueryHandler, pattern=r"^test_inline_keyboard_button$")
 async def inline_button__get_callback(
     update: Update, context: ContextTypes.DEFAULT_TYPE
 ):

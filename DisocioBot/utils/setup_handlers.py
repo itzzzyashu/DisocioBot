@@ -2,8 +2,9 @@
 # HANDLER REGISTRY (`setup_handlers.py`)
 # ==============================================================================
 # Collects `@add_handler(...)` decorated functions in order and registers them all at once.
-import inspect
 from telegram.ext import ConversationHandler
+
+from DisocioBot.learn.error_handler import error_handler
 
 handlers = []
 
@@ -15,6 +16,7 @@ def add_handler(handler_class, *args, **kwargs):
         return func
 
     return decorator
+
 
 # Instantiates each saved handler and attaches it to the Telegram `Application`
 def register_handlers(application):
@@ -29,3 +31,4 @@ def register_handlers(application):
             handler = handler_class(*args, callback=func, **kwargs)
 
         application.add_handler(handler)
+    application.add_error_handler(error_handler)
